@@ -12,25 +12,7 @@
 <body>
 
   <!-- ===== 导航 ===== -->
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="index.html">
-        <img src="assets/img/sk.png" alt="舒客电脑" />
-        <span class="brand-text">
-          <span class="brand-name">舒客电脑</span>
-          <span class="brand-sub">孙吴县舒客电脑耗材商店</span>
-        </span>
-      </a>
-      <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="navMenu">☰</button>
-      <nav class="nav-menu" id="navMenu">
-        <a href="index.html" class="active">首页</a>
-        <a href="about.html">关于我们</a>
-        <a href="download.html">软件下载</a>
-        <a href="links.html">常用网址</a>
-        <a href="contact.html">联系我们</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" id="siteHeader"></header>
 
   <!-- ===== 首屏 ===== -->
   <section class="hero">
@@ -140,29 +122,7 @@
         <h2>联系舒客<span class="en">Contact</span></h2>
       </div>
       <div class="contact-grid">
-        <div class="contact-card">
-          <div class="contact-row">
-            <div class="ico">📞</div>
-            <div>
-              <div class="k">电话</div>
-              <div class="v"><a href="tel:0456-8424789">0456-8424789</a>（08:00 至 18:00）</div>
-            </div>
-          </div>
-          <div class="contact-row">
-            <div class="ico">💬</div>
-            <div>
-              <div class="k">QQ / 微信</div>
-              <div class="v">286010（微信同步）</div>
-            </div>
-          </div>
-          <div class="contact-row">
-            <div class="ico">📍</div>
-            <div>
-              <div class="k">地址</div>
-              <div class="v">黑龙江省黑河市孙吴县中央大街 215 号</div>
-            </div>
-          </div>
-        </div>
+        <div class="contact-card" data-contact="brief"></div>
         <div class="info-box">
           <h3>到店小提示</h3>
           <ul>
@@ -179,25 +139,9 @@
   </section>
 
   <!-- ===== 页脚 ===== -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div>
-          <div class="footer-brand">孙吴县舒客电脑耗材商店</div>
-          <div>用着舒心，顾客放心 · www.skdn.cn</div>
-        </div>
-        <div class="footer-links">
-          <a href="index.html">首页</a>
-          <a href="about.html">关于我们</a>
-          <a href="download.html">软件下载</a>
-          <a href="links.html">常用网址</a>
-          <a href="contact.html">联系我们</a>
-        </div>
-      </div>
-      <div class="copyright">© <span data-year></span> 舒客电脑 · 本站由 GitHub Pages 托管</div>
-    </div>
-  </footer>
+  <footer class="site-footer" id="siteFooter"></footer>
 
-  <script src="assets/main.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/layout.js"></script>
 </body>
 </html>
