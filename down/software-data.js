@@ -139,7 +139,7 @@ window.SOFTWARE_DATA = {
         },
         {
           title: "找不到要用的软件？",
-          desc: "报税、开票、财务、行业专用软件，可以到店里说一声，我们帮你找官方安装包并装好。",
+          desc: "各行业专用软件，可以到店里说一声，我们帮你找官方安装包并装好。",
           links: [
             { text: "联系门店", href: "contact.html", blank: false }
           ]
