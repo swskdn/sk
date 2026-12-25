@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-cmn-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<link rel="stylesheet" href="src/css/smusic.css"/>
+<title>舒客电脑 - 音乐播放器</title>
+<style>
+  /* 远山剪影 */
+  .mountains {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: 38vh;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .mountains svg { width: 100%; height: 100%; display: block; }
+
+  /* 月亮 */
+  .moon {
+    position: fixed;
+    top: 8%;
+    right: 10%;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fffbe8, #f2e6b6 70%, #d9c98f);
+    box-shadow: 0 0 60px 20px rgba(255, 246, 200, 0.35);
+    z-index: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-music-container f-usn">
+    <div class="m-music-play-wrap">
+        <div class="u-cover"></div>
+        <div class="m-now-info">
+            <h1 class="u-music-title"><strong>标题</strong><small>歌手</small></h1>
+            <div class="m-now-controls">
+                <div class="u-control u-process">
+                    <span class="buffer-process"></span>
+                    <span class="current-process"></span>
+                </div>
+                <div class="u-control u-time">00:00/00:00</div>
+                <div class="u-control u-volume">
+                    <div class="volume-process" data-volume="0.50">
+                        <span class="volume-current"></span>
+                        <span class="volume-bar"></span>
+                        <span class="volume-event"></span>
+                    </div>
+                    <a class="volume-control"></a>
+                </div>
+            </div>
+            <div class="m-play-controls">
+                <a class="u-play-btn prev" title="上一曲"></a>
+                <a class="u-play-btn ctrl-play play" title="暂停"></a>
+                <a class="u-play-btn next" title="下一曲"></a>
+                <a class="u-play-btn mode mode-list current" title="列表循环"></a>
+                <a class="u-play-btn mode mode-random" title="随机播放"></a>
+                <a class="u-play-btn mode mode-single" title="单曲循环"></a>
+            </div>
+        </div>
+    </div>
+    <div class="f-cb">舒客电脑<br>mp3.skdn.cn</div>
+    <div class="m-music-list-wrap"></div>
+</div>
+
+<script src="src/js/smusic.min.js"></script>
+<script>
+/* ============================================================
+ * 捕获 SMusic 播放器实例，供下方“点击任意处开始播放”使用。
+ * 放在 smusic.min.js 之后、list.js 之前，拦截 list.js 的实例化。
+ * ============================================================ */
+window.__smusicInstance = null;
+(function () {
+  var factory = window.SMusic;
+  if (typeof factory !== 'function') return;
+  window.SMusic = function (options) {
+    var inst = factory(options);
+    window.__smusicInstance = inst;
+    return inst;
+  };
+})();
+</script>
+<script src="list.js"></script>
+
+<div class="moon"></div>
+<div class="mountains">
+    <svg viewBox="0 0 1440 400" preserveAspectRatio="none">
+      <path d="M0,260 L180,120 L360,240 L540,90 L720,230 L900,130 L1080,250 L1260,110 L1440,240 L1440,400 L0,400 Z"
+            fill="#1a2145" opacity="0.85"/>
+      <path d="M0,320 L220,200 L440,310 L660,180 L880,300 L1100,210 L1320,310 L1440,250 L1440,400 L0,400 Z"
+            fill="#121836" opacity="0.95"/>
+    </svg>
+</div>
+<canvas id="snow"></canvas>
+<script>
+(function () {
+  const canvas = document.getElementById("snow");
+  const ctx = canvas.getContext("2d");
+
+  let W, H, flakes = [];
+  let wind = 0;            // 全局风力（随风鼠标位置变化）
+  const mouse = { x: null, targetWind: 0 };
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  // 雪花对象
+  class Flake {
+    constructor(initAnywhere) {
+      this.reset(initAnywhere);
+    }
+    reset(initAnywhere) {
+      this.x = Math.random() * W;
+      this.y = initAnywhere ? Math.random() * H : -10;
+      this.r = Math.random() * 3.2 + 1.2;          // 半径
+      this.depth = this.r / 4.4;                    // 深度 0.27~1
+      this.speedY = this.depth * (0.9 + Math.random() * 1.1);
+      this.speedX = (Math.random() - 0.5) * 0.6;
+      this.swingAmp = Math.random() * 1.2 + 0.3;   // 摆动幅度
+      this.swingPhase = Math.random() * Math.PI * 2;
+      this.opacity = 0.35 + this.depth * 0.6;
+      this.rotate = Math.random() * Math.PI * 2;
+      this.rotateSpeed = (Math.random() - 0.5) * 0.02;
+      this.isStar = Math.random() < 0.06;          // 少量闪光星点
+    }
+    update(time) {
+      this.swingPhase += 0.02;
+      this.x += this.speedX + wind * this.depth + Math.sin(this.swingPhase) * this.swingAmp * 0.4;
+      this.y += this.speedY;
+      this.rotate += this.rotateSpeed;
+
+      if (this.y > H + 10) this.reset(false);
+      if (this.x < -20) this.x = W + 20;
+      if (this.x > W + 20) this.x = -20;
+    }
+    draw(ctx, time) {
+      ctx.save();
+      ctx.globalAlpha = this.opacity;
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.rotate);
+
+      if (this.isStar) {
+        const tw = 0.6 + Math.sin(time / 300 + this.swingPhase) * 0.4;
+        ctx.globalAlpha = this.opacity * tw;
+        ctx.fillStyle = "#fff";
+        ctx.beginPath();
+        ctx.arc(0, 0, this.r * 0.7, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = "#f4f8ff";
+        ctx.shadowColor = "rgba(255,255,255,0.6)";
+        ctx.shadowBlur = this.r;
+        ctx.beginPath();
+        ctx.arc(0, 0, this.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  // 初始化雪花数量按屏幕面积自适应
+  function init() {
+    const count = Math.min(220, Math.floor((W * H) / 6500));
+    flakes = [];
+    for (let i = 0; i < count; i++) flakes.push(new Flake(true));
+  }
+  init();
+  window.addEventListener("resize", init);
+
+  // 鼠标：横向位置映射风力，点击在该处撒一把雪花
+  window.addEventListener("mousemove", (e) => {
+    mouse.targetWind = ((e.clientX / W) - 0.5) * 2.2;
+  });
+  window.addEventListener("click", (e) => {
+    for (let i = 0; i < 12; i++) {
+      const f = new Flake(false);
+      f.x = e.clientX + (Math.random() - 0.5) * 60;
+      f.y = e.clientY;
+      flakes.push(f);
+    }
+    // 控制总量，超出后移除最旧的
+    while (flakes.length > 320) flakes.shift();
+  });
+
+  function loop(time) {
+    ctx.clearRect(0, 0, W, H);
+
+    // 风力平滑过渡
+    wind += (mouse.targetWind - wind) * 0.03;
+
+    for (const f of flakes) {
+      f.update(time);
+      f.draw(ctx, time);
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+
+<script>
+/* ============================================================
+ * 点击页面任意位置（鼠标点击 / 手机触摸）开始播放音乐。
+ * 浏览器禁止未交互前自动出声，因此在用户手势内再调用 play()，
+ * 此时可以正常解锁音频；首次成功播放后，后续点击不再干预，
+ * 避免误触把正在播放的音乐暂停。
+ * ============================================================ */
+(function () {
+  var started = false; // 是否已成功启动过播放
+
+  // 从全局变量中找回播放器实例（兼容 list.js 用不同变量名保存的情况）
+  function findInstance() {
+    if (window.__smusicInstance) return window.__smusicInstance;
+    var guesses = ['myMusic', 'music', 'player', 'smusic', 'myPlayer', 'musicPlayer'];
+    for (var i = 0; i < guesses.length; i++) {
+      var g = window[guesses[i]];
+      if (g && typeof g.play === 'function' && g.audioDom) return g;
+    }
+    for (var key in window) {
+      try {
+        var obj = window[key];
+        if (obj && typeof obj === 'object' && typeof obj.play === 'function' && obj.audioDom) {
+          return obj;
+        }
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  function startPlay() {
+    if (started) return; // 已在播放，后续点击不干预
+
+    var inst = findInstance();
+    if (inst && inst.audioDom) {
+      if (inst.audioDom.paused) {
+        var p = inst.audioDom.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      }
+      started = true;
+    } else {
+      // 兜底：未拿到实例时，触发播放器自带的播放按钮
+      var btn = document.querySelector('.ctrl-play');
+      if (btn) {
+        btn.click();
+        started = true;
+      }
+    }
+  }
+
+  ['click', 'touchend', 'pointerdown'].forEach(function (evt) {
+    window.addEventListener(evt, startPlay, { passive: true });
+  });
+})();
+</script>
+
+<script>
+// 持续监听页面变化，删除广告元素
+const observer = new MutationObserver(()=>{
+    let ad = document.querySelector('div[style*="bottom"]');
+    if(ad) ad.remove();
+});
+observer.observe(document.body,{childList:true,subtree:true});
+</script>
+</body>
+</html>
