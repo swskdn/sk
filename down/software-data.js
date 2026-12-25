@@ -125,21 +125,29 @@ window.SOFTWARE_DATA = {
 	
 	
     {
-      title: "办公与办税",
-      en: "Office",
-      desc: "单位和个体户常用的税务客户端。",
+      title: "系统与办公",
+      en: "System & Office",
+      desc: "系统软件及单位和个体户常用的税务客户端。",
       extraClass: "",
       items: [
+	    {
+          title: "Windows激活工具",
+          desc: "激活前请先关闭杀毒软件，并以管理员身份运行激活软件",
+          links: [
+            { text: "Win7下载", href: "down/Win7秘密武器.zip", blank: true },
+			{ text: "Win10/11下载", href: "down/Win10-11秘密武器.zip", blank: true }
+          ]
+        },
         {
           title: "自然人电子税务局扣缴端",
-          desc: "黑龙江省税务局官方页面，用于个人所得税扣缴申报，下载前请看清版本说明。",
+          desc: "黑龙江省税务局官方页面，用于个人所得税扣缴申报，下载前请看清版本说明",
           links: [
             { text: "官方下载页", href: "http://heilongjiang.chinatax.gov.cn/art/2021/11/23/art_7660_292465.html", blank: true }
           ]
         },
         {
           title: "找不到要用的软件？",
-          desc: "各行业专用软件，可以到店里说一声，我们帮你找官方安装包并装好。",
+          desc: "各行业专用软件，可以到店里说一声，我们帮你找官方安装包并装好",
           links: [
             { text: "联系门店", href: "contact.html", blank: false }
           ]
