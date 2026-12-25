@@ -3,263 +3,201 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="舒客电脑，孙吴电脑店，孙吴上门做系统" />
-  <title>孙吴县舒客电脑耗材商店</title>
-  <style>
-    /* ===== 基础与变量 ===== */
-    :root {
-      --bg: #ffffff;
-      --bg-soft: #f6f8fa;
-      --text: #1f2328;
-      --text-soft: #57606a;
-      --border: #d0d7de;
-      --brand: #0969da;
-      --brand-soft: #ddf4ff;
-      --card: #ffffff;
-      --shadow: 0 1px 3px rgba(31, 35, 40, 0.12);
-      --radius: 14px;
-      --maxw: 960px;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0d1117;
-        --bg-soft: #161b22;
-        --text: #e6edf3;
-        --text-soft: #9da7b3;
-        --border: #30363d;
-        --brand: #4493f8;
-        --brand-soft: #15263a;
-        --card: #161b22;
-        --shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-      }
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-        "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-    }
-    a { color: var(--brand); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    img { max-width: 100%; display: block; }
-    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
-
-    /* ===== 导航 ===== */
-    header.nav {
-      position: sticky; top: 0; z-index: 50;
-      background: color-mix(in srgb, var(--bg) 85%, transparent);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 60px;
-    }
-    .logo { font-weight: 700; font-size: 18px; color: var(--text); }
-    .logo span { color: var(--brand); }
-    nav.menu { display: flex; gap: 24px; }
-    nav.menu a { color: var(--text-soft); font-size: 15px; }
-    nav.menu a:hover { color: var(--brand); text-decoration: none; }
-    .menu-toggle { display: none; background: none; border: none; cursor: pointer; color: var(--text); }
-
-    /* ===== Hero ===== */
-    .hero { padding: 80px 0 56px; text-align: center; }
-    .avatar {
-      width: 136px; height: 136px; border-radius: 50%;
-      background: var(--brand-soft); color: var(--brand);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 36px; font-weight: 700; margin: 0 auto 24px;
-      border: 2px solid var(--border);
-    }
-    .hero h1 { font-size: 34px; margin-bottom: 12px; }
-    .hero p.tagline { color: var(--text-soft); font-size: 18px; max-width: 560px; margin: 0 auto 28px; }
-    .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 10px 20px; border-radius: 10px; font-size: 15px;
-      border: 1px solid var(--border); color: var(--text); background: var(--card);
-    }
-    .btn:hover { text-decoration: none; border-color: var(--brand); color: var(--brand); }
-    .btn.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
-    .btn.primary:hover { opacity: 0.9; color: #fff; }
-
-    /* ===== 通用区块 ===== */
-    section { padding: 56px 0; }
-    section h2 { font-size: 26px; margin-bottom: 8px; }
-    section .sub { color: var(--text-soft); margin-bottom: 32px; }
-    .about-text { max-width: 680px; color: var(--text-soft); }
-
-    /* ===== 技能 ===== */
-    .skills { display: flex; flex-wrap: wrap; gap: 12px; }
-    .skill {
-      padding: 8px 16px; border-radius: 999px; background: var(--bg-soft);
-      border: 1px solid var(--border); font-size: 14px; color: var(--text);
-    }
-
-    /* ===== 项目卡片 ===== */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
-    }
-    .card h3 { font-size: 18px; }
-    .card p { color: var(--text-soft); font-size: 14.5px; flex: 1; }
-    .card .tags { display: flex; gap: 8px; flex-wrap: wrap; }
-    .card .tags span { font-size: 12px; color: var(--brand); background: var(--brand-soft); padding: 3px 10px; border-radius: 6px; }
-    .card .links { display: flex; gap: 16px; font-size: 14px; }
-
-    /* ===== 联系 / 页脚 ===== */
-    .contact-list { display: flex; flex-direction: column; gap: 10px; color: var(--text-soft); }
-    footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--text-soft); font-size: 14px; }
-
-    /* ===== 响应式 ===== */
-    @media (max-width: 640px) {
-      .menu-toggle { display: block; }
-      nav.menu {
-        position: absolute; top: 60px; left: 0; right: 0;
-        flex-direction: column; gap: 0; background: var(--bg);
-        border-bottom: 1px solid var(--border); display: none;
-      }
-      nav.menu.open { display: flex; }
-      nav.menu a { padding: 14px 24px; }
-      .hero h1 { font-size: 26px; }
-      .hero { padding: 56px 0 40px; }
-    }
-  </style>
+  <title>首页 · 孙吴县舒客电脑耗材商店</title>
+  <meta name="description" content="孙吴县舒客电脑耗材商店（舒客电脑）官网首页：电脑整机、耗材、打印设备、网络监控、软件下载与上门服务。用着舒心，顾客放心。" />
+  <meta name="keywords" content="舒客电脑,孙吴电脑,孙吴电脑耗材,黑河电脑,电脑维修,上门做系统" />
+  <link rel="icon" href="assets/img/sk.png" />
+  <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
 
   <!-- ===== 导航 ===== -->
-  <header class="nav">
+  <header class="site-header">
     <div class="container nav-inner">
-      <div class="logo">孙吴县<span>舒客电脑耗材商店</span></div>
-      <button class="menu-toggle" id="menuToggle" aria-label="菜单">☰</button>
-      <nav class="menu" id="menu">
-        <a href="#about">关于</a>
-        <a href="#skills">网址</a>
-        <a href="#projects">下载</a>
-        <a href="#contact">联系</a>
+      <a class="brand" href="index.html">
+        <img src="assets/img/sk.png" alt="舒客电脑" />
+        <span class="brand-text">
+          <span class="brand-name">舒客电脑</span>
+          <span class="brand-sub">孙吴县舒客电脑耗材商店</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="navMenu">☰</button>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="active">首页</a>
+        <a href="about.html">关于我们</a>
+        <a href="download.html">软件下载</a>
+        <a href="links.html">常用网址</a>
+        <a href="contact.html">联系我们</a>
       </nav>
     </div>
   </header>
 
-  <!-- ===== Hero ===== -->
+  <!-- ===== 首屏 ===== -->
   <section class="hero">
     <div class="container">
-      <div class="avatar"><img src="img/sk.png" border=0 width="110"></div>
+      <div class="hero-logo"><img src="assets/img/sk.png" alt="舒客电脑 Logo" /></div>
       <h1>你好，欢迎光临舒客电脑官网 👋</h1>
-      <p class="tagline">
-        用着[舒]心，顾[客]放心。---舒客电脑
-      </p>
-      <!------------------div class="btn-row">
-        <a class="btn primary" href="#projects">查看项目</a>
-        <a class="btn" href="#contact">联系我</a>
-      </div>
-    </div--------------------->
-  </section>
-
-  <!-- ===== 关于 ===== -->
-  <section id="about">
-    <div class="container">
-      <h2>关于我们</h2>
-      <p class="sub">About</p>
-      <p class="about-text">
-电脑，电脑耗材，笔记本，直播设备，路由器，网络机顶盒，U盘，内存卡，移动硬盘，录音笔，手机周边，打印机，硒鼓，碳粉，色带， 打印纸，监控器材，智能家居，文化用品等。
-      </p>
-    </div>
-  </section>
-
-  <!-- ===== 技能 ===== -->
-  <section id="skills">
-    <div class="container">
-      <h2>常用网址</h2>
-      <p class="sub">Web Site</p>
-      <div class="skills">
-        <span class="skill"><a href="https://etax.heilongjiang.chinatax.gov.cn:8443/" target="_blank">电子税务局</a></span>
-        <span class="skill"><a href="https://www.dyjqd.com/" target="_blank">打印机驱动网</a></span>
-        <span class="skill"><a href="https://www.36dj.com/" target="_blank">36DJ网</a></span>
-        <span class="skill"><a href="https://swskdn.github.io/mp3/" target="_blank">舒客MP3播放器</a></span>
+      <p class="tagline">用着<b>「舒」</b>心，顾<b>「客」</b>放心 —— 舒客电脑，孙吴本地的一站式电脑与耗材门店。</p>
+      <div class="btn-row" style="justify-content:center;">
+        <a class="btn primary" href="download.html">软件下载</a>
+        <a class="btn" href="contact.html">联系方式</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== 项目 ===== -->
-  <section id="projects">
+  <!-- ===== 快捷入口 ===== -->
+  <section class="section">
     <div class="container">
-      <h2>软件下载</h2>
-      <p class="sub">Download</p>
+      <div class="section-head">
+        <h2>网站导航<span class="en">Navigation</span></h2>
+        <p>按需进入对应栏目，找东西更快。</p>
+      </div>
+      <div class="entry-grid">
+        <a class="entry" href="about.html">
+          <div class="ico">🏪</div>
+          <h3>关于我们</h3>
+          <p>门店介绍、经营品类与服务范围。</p>
+          <span class="go">了解舒客 →</span>
+        </a>
+        <a class="entry" href="download.html">
+          <div class="ico">⬇️</div>
+          <h3>软件下载</h3>
+          <p>网络软件、游戏娱乐、办税与常用工具。</p>
+          <span class="go">前往下载 →</span>
+        </a>
+        <a class="entry" href="links.html">
+          <div class="ico">🔗</div>
+          <h3>常用网址</h3>
+          <p>电子税务局、打印机驱动、影音工具等常用站点。</p>
+          <span class="go">打开网址 →</span>
+        </a>
+        <a class="entry" href="contact.html">
+          <div class="ico">📞</div>
+          <h3>联系我们</h3>
+          <p>电话、QQ/微信、门店地址与营业时间。</p>
+          <span class="go">查看联系 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 经营品类 ===== -->
+  <section class="section soft">
+    <div class="container">
+      <div class="section-head">
+        <h2>经营品类<span class="en">Products</span></h2>
+        <p>电脑与周边、办公耗材、网络监控，日常所需基本都能在店里配齐。</p>
+      </div>
+      <div class="chips">
+        <span class="chip plain">台式电脑</span>
+        <span class="chip plain">笔记本电脑</span>
+        <span class="chip plain">电脑耗材</span>
+        <span class="chip plain">打印机 / 硒鼓</span>
+        <span class="chip plain">碳粉 / 色带 / 打印纸</span>
+        <span class="chip plain">U 盘 / 内存卡</span>
+        <span class="chip plain">移动硬盘 / 录音笔</span>
+        <span class="chip plain">路由器 / 网络机顶盒</span>
+        <span class="chip plain">直播设备</span>
+        <span class="chip plain">监控器材</span>
+        <span class="chip plain">智能家居</span>
+        <span class="chip plain">手机周边</span>
+        <span class="chip plain">文化用品</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 服务 ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>我们提供什么<span class="en">Service</span></h2>
+      </div>
       <div class="grid">
         <div class="card">
-          <h3>网络软件</h3>
-          <p></p>
-          <div class="tags">
-          <span><a href="https://pc.weixin.qq.com/" target="_blank">微信电脑版</a></span>
-          <span><a href="https://im.qq.com/index/#/windows" target="_blank">QQ电脑版</a></span>
-          <span><a href="https://www.google.cn/intl/zh-CN/chrome/" target="_blank">谷歌浏览器</a></span>
-          </div>
-          <div class="links">
-            <a href="#" target="_blank" rel="noopener">更多...</a>
-          </div>
+          <h3><span class="dot"></span>整机与配件选购</h3>
+          <p>办公家用台式机、笔记本及各类配件，按用途和预算帮你选，不推不需要的东西。</p>
         </div>
         <div class="card">
-          <h3>游戏娱乐</h3>
-          <p></p>
-          <div class="tags">
-          <span><a href="https://www.pook.com/bkddz/ks/bkddz071601.html" target="_blank">波克城市</a></span>
-          <span><a href="https://store.steampowered.com/about/" target="_blank">Steam 下载</a></span>
-          </div>
-          <div class="links">
-            <a href="#" target="_blank" rel="noopener">更多...</a>
-          </div>
+          <h3><span class="dot"></span>系统安装与上门服务</h3>
+          <p>装系统、清灰除尘、软件调试、打印机连接与共享，孙吴本地可上门。</p>
         </div>
         <div class="card">
-          <h3>其它软件</h3>
-          <p></p>
-          <div class="tags">
-          <span><a href="http://heilongjiang.chinatax.gov.cn/art/2021/11/23/art_7660_292465.html" target="_blank">自然人电子税务局扣缴端</a></span>
-          </div>
-          <div class="links">
-            <a href="#" target="_blank" rel="noopener">更多...</a>
-          </div>
+          <h3><span class="dot"></span>办公耗材与打印</h3>
+          <p>硒鼓、碳粉、色带、打印纸常年备货，单位采购可一次配齐。</p>
+        </div>
+        <div class="card">
+          <h3><span class="dot"></span>网络与监控</h3>
+          <p>路由器、机顶盒、监控器材与智能家居安装调试，网络不通、画面掉线都能处理。</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== 联系 ===== -->
-  <section id="contact">
+  <!-- ===== 联系速览 ===== -->
+  <section class="section soft">
     <div class="container">
-      <h2>联系方式</h2>
-      <p class="sub">Contact</p>
-      <div class="contact-list">
-        <div>网址：www.skdn.cn</div>
-        <div>QQ号：286010（微信同步）</div>
-        <div>电话：0456-8424789（08:00至18:00）</div>
-        <div>地址：黑龙江省黑河市孙吴县中央大街215号</div>           
+      <div class="section-head">
+        <h2>联系舒客<span class="en">Contact</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-row">
+            <div class="ico">📞</div>
+            <div>
+              <div class="k">电话</div>
+              <div class="v"><a href="tel:0456-8424789">0456-8424789</a>（08:00 至 18:00）</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="ico">💬</div>
+            <div>
+              <div class="k">QQ / 微信</div>
+              <div class="v">286010（微信同步）</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="ico">📍</div>
+            <div>
+              <div class="k">地址</div>
+              <div class="v">黑龙江省黑河市孙吴县中央大街 215 号</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-box">
+          <h3>到店小提示</h3>
+          <ul>
+            <li>修电脑、装系统建议先电话或 QQ 说一下情况</li>
+            <li>单位采购耗材可提前报清单，到店直接取</li>
+            <li>营业时间：每天 08:00 — 18:00</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn primary" href="contact.html">完整联系方式</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ===== 页脚 ===== -->
-  <footer>
+  <footer class="site-footer">
     <div class="container">
-      © <span id="year"></span> <a href="http://skdn.cn" target="_blank">舒客电脑</a> · 由 <a href="https://github.com/swskdn" target="_blank">GitHub Pages</a> 托管
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">孙吴县舒客电脑耗材商店</div>
+          <div>用着舒心，顾客放心 · www.skdn.cn</div>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">首页</a>
+          <a href="about.html">关于我们</a>
+          <a href="download.html">软件下载</a>
+          <a href="links.html">常用网址</a>
+          <a href="contact.html">联系我们</a>
+        </div>
+      </div>
+      <div class="copyright">© <span data-year></span> 舒客电脑 · 本站由 GitHub Pages 托管</div>
     </div>
   </footer>
 
-  <script>
-    // 移动端菜单开关
-    const toggle = document.getElementById('menuToggle');
-    const menu = document.getElementById('menu');
-    toggle.addEventListener('click', () => menu.classList.toggle('open'));
-    menu.querySelectorAll('a').forEach(a =>
-      a.addEventListener('click', () => menu.classList.remove('open'))
-    );
-    // 页脚年份
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <script src="assets/main.js"></script>
 </body>
 </html>
