@@ -64,6 +64,13 @@ const linksConfig = [
         desc: "在线工具大全,无需下载，打开即用",
         href: "https://toolwa.com/",
         blank: true
+      },
+      {
+        icon: "📺",
+        title: "CCTV直播",
+        desc: "CCTV在线直播及中央电视台节目表",
+        href: "https://tv.cctv.com/live/",
+        blank: true
       }
 	  
 	  
