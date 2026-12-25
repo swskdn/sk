@@ -31,21 +31,21 @@ window.SOFTWARE_DATA = {
       items: [
         {
           title: "微信电脑版",
-          desc: "Windows / macOS 官方版本，扫码登录，聊天记录可与手机同步。",
+          desc: "Windows / macOS 官方版本，扫码登录，聊天记录可与手机同步",
           links: [
             { text: "官网下载", href: "https://pc.weixin.qq.com/", blank: true }
           ]
         },
         {
           title: "QQ 电脑版",
-          desc: "官方下载页，Windows 版与 Mac 版、以及内测版本都在这里。",
+          desc: "官方下载页，Windows 版与 Mac 版、以及内测版本都在这里",
           links: [
             { text: "官网下载", href: "https://im.qq.com/index/#/windows", blank: true }
           ]
         },
         {
           title: "谷歌浏览器 Chrome",
-          desc: "国内可用的官方下载入口，网页兼容性最好，办公常用。",
+          desc: "国内可用的官方下载入口，网页兼容性最好，办公常用",
           links: [
             { text: "官网下载", href: "https://www.google.cn/intl/zh-CN/chrome/", blank: true }
           ]
@@ -60,9 +60,16 @@ window.SOFTWARE_DATA = {
         },
         {
           title: "GEEK 卸载器",
-          desc: "清洁移除与强制移除",
+          desc: "强制移除，清除残留，垃圾软件克星",
           links: [
             { text: "本站下载", href: "down/GEEK卸载器.exe", blank: true }
+          ]
+        },
+        {
+          title: "舒客常用软件",
+          desc: "装机必备，安全下载，一键安装",
+          links: [
+            { text: "本站下载", href: "down/舒客常用软件.exe", blank: true }
           ]
         }
 
