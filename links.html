@@ -9,9 +9,7 @@
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
-
   <header class="site-header" id="siteHeader"></header>
-
   <section class="page-head">
     <div class="container">
       <div class="en">Web Sites</div>
@@ -20,48 +18,9 @@
     </div>
   </section>
 
+  <!-- 动态渲染容器 -->
   <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <h2>办税与驱动<span class="en">Tax &amp; Drivers</span></h2>
-      </div>
-      <div class="link-list">
-        <a class="link-item" href="https://etax.heilongjiang.chinatax.gov.cn:8443/" target="_blank" rel="noopener">
-          <span class="ico">🧾</span>
-          <span class="txt">
-            <strong>黑龙江省电子税务局</strong>
-            <small>申报、缴税、开票，个企都用得上</small>
-          </span>
-        </a>
-        <a class="link-item" href="https://www.dyjqd.com/" target="_blank" rel="noopener">
-          <span class="ico">🖨️</span>
-          <span class="txt">
-            <strong>打印机驱动网</strong>
-            <small>各品牌打印机、扫描仪驱动下载</small>
-          </span>
-        </a>
-      </div>
-
-      <div class="section-head" style="margin-top:44px;">
-        <h2>影音与工具<span class="en">Tools</span></h2>
-      </div>
-      <div class="link-list">
-        <a class="link-item" href="mp3" target="_blank" rel="noopener">
-          <span class="ico">🎵</span>
-          <span class="txt">
-            <strong>舒客 MP3 播放器</strong>
-            <small>本站自制的小工具，网页里直接听歌</small>
-          </span>
-        </a>
-        <a class="link-item" href="https://www.36dj.com/" target="_blank" rel="noopener">
-          <span class="ico">🎧</span>
-          <span class="txt">
-            <strong>36DJ 网</strong>
-            <small>车载 DJ 舞曲、慢摇串烧下载</small>
-          </span>
-        </a>
-      </div>
-    </div>
+    <div class="container" id="links-container"></div>
   </section>
 
   <section class="section tight soft">
@@ -82,8 +41,41 @@
   </section>
 
   <footer class="site-footer" id="siteFooter"></footer>
-
   <script src="assets/site.js"></script>
   <script src="assets/layout.js"></script>
+  <!--引入网址配置文件，必须放在渲染脚本前面-->
+  <script src="assets/links-data.js"></script>
+
+  <!--动态渲染脚本-->
+  <script>
+    const container = document.getElementById("links-container");
+    let html = "";
+
+    linksConfig.forEach((cat, index) => {
+      //第一个分类不需要上边距，后续分类增加margin-top:44px
+      const marginTopStyle = index > 0 ? 'style="margin-top:44px;"' : "";
+      html += `
+        <div class="section-head" ${marginTopStyle}>
+          <h2>${cat.categoryTitle}<span class="en">${cat.categoryEn}</span></h2>
+        </div>
+        <div class="link-list">
+      `;
+      cat.items.forEach(item => {
+        const targetAttr = item.blank ? 'target="_blank" rel="noopener"' : "";
+        html += `
+          <a class="link-item" href="${item.href}" ${targetAttr}>
+            <span class="ico">${item.icon}</span>
+            <span class="txt">
+              <strong>${item.title}</strong>
+              <small>${item.desc}</small>
+            </span>
+          </a>
+        `;
+      });
+      html += `</div>`;
+    });
+
+    container.innerHTML = html;
+  </script>
 </body>
 </html>
