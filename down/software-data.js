@@ -170,7 +170,7 @@ window.SOFTWARE_DATA = {
           icon: "down/icon/qiyuan.jpg",
           desc: "支持误删、格式化、分区丢失",
           links: [
-            { text: "本站下载", href: "down/fsrMasterInstall+324325.exe", blank: true }
+            { text: "本站下载", href: "down/启源恢复大师.zip", blank: true }
           ]
         },
         {
