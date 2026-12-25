@@ -31,21 +31,21 @@ window.SOFTWARE_DATA = {
       items: [
         {
           title: "微信电脑版",
-          desc: "Windows / macOS 官方版本，扫码登录，聊天记录可与手机同步",
+          desc: "扫码登录，聊天记录可与手机同步",
           links: [
             { text: "官网下载", href: "https://pc.weixin.qq.com/", blank: true }
           ]
         },
         {
           title: "QQ 电脑版",
-          desc: "官方下载页，Windows 版与 Mac 版、以及内测版本都在这里",
+          desc: "官方下载页，所有版本都在这里",
           links: [
             { text: "官网下载", href: "https://im.qq.com/index/#/windows", blank: true }
           ]
         },
         {
           title: "谷歌浏览器 Chrome",
-          desc: "国内可用的官方下载入口，网页兼容性最好，办公常用",
+          desc: "国内可用的下载入口，网页兼容性最好",
           links: [
             { text: "官网下载", href: "https://www.google.cn/intl/zh-CN/chrome/", blank: true }
           ]
@@ -91,18 +91,30 @@ window.SOFTWARE_DATA = {
       items: [
         {
           title: "波克城市",
-          desc: "休闲棋牌游戏平台，官网入口，注册后可直接开玩。",
+          desc: "休闲棋牌游戏平台，注册后可直接开玩",
           links: [
-            { text: "进入官网", href: "https://www.pook.com/bkddz/ks/bkddz071601.html", blank: true }
+            { text: "进入官网下载", href: "https://www.pook.com/bkddz/ks/bkddz071601.html", blank: true }
           ]
         },
         {
           title: "Steam 客户端",
-          desc: "PC 游戏平台，安装后可在商店购买与运行游戏。",
+          desc: "安装后可在商店购买与运行游戏",
           links: [
-            { text: "下载 Steam", href: "https://store.steampowered.com/about/", blank: true }
+            { text: "进入官网下载", href: "https://store.steampowered.com/about/", blank: true }
+          ]
+        },
+        {
+          title: "WeGame 客户端",
+          desc: "WeGame 一起更好玩",
+          links: [
+            { text: "进入官网下载", href: "https://www.wegame.com.cn/home/", blank: true }
           ]
         }
+		
+		
+		
+		
+		
       ]
     },
 	
