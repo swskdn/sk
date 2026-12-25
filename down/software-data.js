@@ -139,27 +139,87 @@ window.SOFTWARE_DATA = {
       desc: "系统软件及单位和个体户常用的税务客户端。",
       extraClass: "",
       items: [
-	    {
+        {
+          title: "360宽带测速器",
+          icon: "down/icon/360.jpg",
+          desc: "宽带网速测试，快测测你的网速达标没",
+          links: [
+            { text: "本站下载", href: "down/360宽带测速器.exe", blank: true }
+          ]
+        },
+        {
+          title: "360压缩",
+          icon: "down/icon/360ys.jpg",
+          desc: "永久免费、安全、高效",
+          links: [
+            { text: "本站下载", href: "down/360zip_yqlm_324325.exe", blank: true }
+          ]
+        },
+        {
+          title: "火绒安全",
+          icon: "down/icon/hr.jpg",
+          desc: "帮您解决病毒、木马、流氓软件",
+          links: [
+            { text: "官网下载", href: "https://www.huorong.cn", blank: true }
+          ]
+        },
+
+
+        {
+          title: "启源恢复大师",
+          icon: "down/icon/qiyuan.jpg",
+          desc: "支持误删、格式化、分区丢失",
+          links: [
+            { text: "本站下载", href: "down/fsrMasterInstall+324325.exe", blank: true }
+          ]
+        },
+        {
+          title: "ToDesk远程控制软件",
+          icon: "down/icon/todesk.jpg",
+          desc: "重构远程连接体验，让生产力无处不在",
+          links: [
+            { text: "官网下载", href: "https://www.todesk.com/download.html", blank: true }
+          ]
+        },
+        {
+          title: "向日葵远程控制",
+          icon: "down/icon/xrk.jpg",
+          desc: "远程控制，提供安全顺畅的远程体验",
+          links: [
+            { text: "官网下载", href: "https://sunlogin.oray.com/download?categ=personal", blank: true }
+          ]
+        },
+
+
+         {
           title: "Windows激活工具",
           icon: "down/icon/jh.jpg",
-          desc: "激活前请先关闭杀毒软件，并以管理员身份运行激活软件",
+          desc: "关闭杀毒软件，以管理员身份运行",
           links: [
             { text: "Win7下载", href: "down/Win7秘密武器.zip", blank: true },
-			{ text: "Win10/11下载", href: "down/Win10-11秘密武器.zip", blank: true }
+            { text: "Win10/11下载", href: "down/Win10-11秘密武器.zip", blank: true }
           ]
         },
         {
           title: "自然人电子税务局扣缴端",
           icon: "down/icon/kjd.jpg",
-          desc: "黑龙江省税务局官方页面，用于个人所得税扣缴申报，下载前请看清版本说明",
+          desc: "个人所得税扣缴申报",
           links: [
             { text: "官方下载页", href: "http://heilongjiang.chinatax.gov.cn/art/2021/11/23/art_7660_292465.html", blank: true }
           ]
         },
         {
+          title: "云POS下载",
+          icon: "down/icon/ypos.jpg",
+          desc: "智能零售终端系统—云POS",
+          links: [
+            { text: "官方下载页", href: "https://zd.hljtobacco.com/app/download/download.html", blank: true }
+          ]
+        },
+         {
           title: "找不到要用的软件？",
           icon: "down/icon/cz.jpg",
-          desc: "各行业专用软件，可以到店里说一声，我们帮你找官方安装包并装好",
+          desc: "各行业专用软件，到店我们帮你安装",
           links: [
             { text: "联系门店", href: "contact.html", blank: false }
           ]
