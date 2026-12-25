@@ -287,3 +287,18 @@ img { max-width: 100%; display: block; border: 0; }
   .section { padding: 38px 0; }
   .grid, .link-list { grid-template-columns: 1fr; }
 }
+
+
+
+/* ===== 下载页 后加===== */
+.soft-icon {
+  width: 30px;
+  height: 30px;
+  margin-right: 0px;
+  vertical-align: middle;
+  object-fit: contain;
+}
+.card h3 {
+  display: flex;
+  align-items: center;
+}
