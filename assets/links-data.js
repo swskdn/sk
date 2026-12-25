@@ -12,7 +12,7 @@ const linksConfig = [
         blank: true
       },
       {
-        icon: "🔗",
+        icon: "📰",
         title: "工商执照年检",
         desc: "国家企业信用信息公示系统",
         href: "https://gsxt.hlj.gov.cn/login.jspx",
