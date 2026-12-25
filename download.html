@@ -20,106 +20,8 @@
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <h2>常用软件<span class="en">Common Software</span></h2>
-        <p>装机必备常用软件，官网安全下载。</p>
-      </div>
-      <div class="grid">
-      
-      
-      
-        <div class="card">
-          <h3><span class="dot"></span>微信电脑版</h3>
-          <p>Windows / macOS 官方版本，扫码登录，聊天记录可与手机同步。</p>
-          <div class="chips">
-            <a class="chip" href="https://pc.weixin.qq.com/" target="_blank" rel="noopener">电脑版</a>
-          </div>
-        </div>
-        
-        
-        <div class="card">
-          <h3><span class="dot"></span>QQ 电脑版</h3>
-          <p>官方下载页，Windows 版与 Mac 版、以及内测版本都在这里。</p>
-          <div class="chips">
-            <a class="chip" href="https://im.qq.com/index/#/windows" target="_blank" rel="noopener">Windows 版</a>
-          </div>
-        </div>
-        
-        
-        <div class="card">
-          <h3><span class="dot"></span>谷歌浏览器 Chrome</h3>
-          <p>国内可用的官方下载入口，网页兼容性最好，办公常用。</p>
-          <div class="chips">
-            <a class="chip" href="https://www.google.cn/intl/zh-CN/chrome/" target="_blank" rel="noopener">下载 Chrome</a>
-          </div>
-        </div>
-        
-        <div class="card">
-          <h3><span class="dot"></span>鲁大师 去广告单文件版</h3>
-          <p>鲁大师 5.15.18.2001去广告单文件版</p>
-          <div class="chips">
-            <a class="chip" href="down/鲁大师 5.15.18.2001去广告单文件版.z01" target="_blank" rel="noopener">下载卷1</a>
-            <a class="chip" href="down/鲁大师 5.15.18.2001去广告单文件版.zip" target="_blank" rel="noopener">下载卷2</a>
-          </div>
-        </div>
-        
-        
-        
-      </div>
-    </div>
-  </section>
-
-  <section class="section soft">
-    <div class="container">
-      <div class="section-head">
-        <h2>游戏娱乐<span class="en">Games</span></h2>
-        <p>下班放松用的平台与游戏。</p>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <h3><span class="dot"></span>波克城市</h3>
-          <p>休闲棋牌游戏平台，官网入口，注册后可直接开玩。</p>
-          <div class="chips">
-            <a class="chip" href="https://www.pook.com/bkddz/ks/bkddz071601.html" target="_blank" rel="noopener">进入官网</a>
-          </div>
-        </div>
-        <div class="card">
-          <h3><span class="dot"></span>Steam 客户端</h3>
-          <p>PC 游戏平台，安装后可在商店购买与运行游戏。</p>
-          <div class="chips">
-            <a class="chip" href="https://store.steampowered.com/about/" target="_blank" rel="noopener">下载 Steam</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <h2>办公与办税<span class="en">Office</span></h2>
-        <p>单位和个体户常用的税务客户端。</p>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <h3><span class="dot"></span>自然人电子税务局扣缴端</h3>
-          <p>黑龙江省税务局官方页面，用于个人所得税扣缴申报，下载前请看清版本说明。</p>
-          <div class="chips">
-            <a class="chip" href="http://heilongjiang.chinatax.gov.cn/art/2021/11/23/art_7660_292465.html" target="_blank" rel="noopener">官方下载页</a>
-          </div>
-        </div>
-        <div class="card">
-          <h3><span class="dot"></span>找不到要用的软件？</h3>
-          <p>报税、开票、财务、行业专用软件，可以到店里说一声，我们帮你找官方安装包并装好。</p>
-          <div class="chips">
-            <a class="chip" href="contact.html">联系门店</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- 软件列表：由 assets/software-data.js 中的数据动态渲染 -->
+  <div id="software-container"></div>
 
   <section class="section tight soft">
     <div class="container narrow">
@@ -138,5 +40,87 @@
 
   <script src="assets/site.js"></script>
   <script src="assets/layout.js"></script>
+  <!-- 软件数据配置（常变化内容都在这个文件里维护） -->
+  <script src="down/software-data.js"></script>
+  <script>
+    // 根据 software-data.js 中的 SOFTWARE_DATA 动态生成软件卡片
+    (function () {
+      var container = document.getElementById('software-container');
+      var data = window.SOFTWARE_DATA;
+      if (!data || !data.categories) {
+        container.innerHTML = '<div class="container"><p>软件数据加载失败，请检查 assets/software-data.js。</p></div>';
+        return;
+      }
+
+      data.categories.forEach(function (cat) {
+        // 分类区块
+        var section = document.createElement('section');
+        section.className = 'section' + (cat.extraClass ? ' ' + cat.extraClass : '');
+
+        var containerBox = document.createElement('div');
+        containerBox.className = 'container';
+
+        // 分类标题
+        var head = document.createElement('div');
+        head.className = 'section-head';
+
+        var h2 = document.createElement('h2');
+        h2.textContent = cat.title;
+        var en = document.createElement('span');
+        en.className = 'en';
+        en.textContent = cat.en;
+        h2.appendChild(en);
+
+        var headDesc = document.createElement('p');
+        headDesc.textContent = cat.desc;
+
+        head.appendChild(h2);
+        head.appendChild(headDesc);
+        containerBox.appendChild(head);
+
+        // 卡片网格
+        var grid = document.createElement('div');
+        grid.className = 'grid';
+
+        cat.items.forEach(function (item) {
+          var card = document.createElement('div');
+          card.className = 'card';
+
+          var h3 = document.createElement('h3');
+          var dot = document.createElement('span');
+          dot.className = 'dot';
+          h3.appendChild(dot);
+          h3.appendChild(document.createTextNode(item.title));
+
+          var p = document.createElement('p');
+          p.textContent = item.desc;
+
+          var chips = document.createElement('div');
+          chips.className = 'chips';
+
+          item.links.forEach(function (link) {
+            var a = document.createElement('a');
+            a.className = 'chip';
+            a.href = link.href;
+            a.textContent = link.text;
+            if (link.blank) {
+              a.target = '_blank';
+              a.rel = 'noopener';
+            }
+            chips.appendChild(a);
+          });
+
+          card.appendChild(h3);
+          card.appendChild(p);
+          card.appendChild(chips);
+          grid.appendChild(card);
+        });
+
+        containerBox.appendChild(grid);
+        section.appendChild(containerBox);
+        container.appendChild(section);
+      });
+    })();
+  </script>
 </body>
 </html>
