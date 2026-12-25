@@ -42,7 +42,7 @@ const linksConfig = [
   
   {
     categoryTitle: "影音与工具",
-    categoryEn: "Video and Tools",
+    categoryEn: "Video & Tools",
     items: [
       {
         icon: "🎵",
