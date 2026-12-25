@@ -33,31 +33,39 @@ window.SOFTWARE_DATA = {
           title: "微信电脑版",
           desc: "Windows / macOS 官方版本，扫码登录，聊天记录可与手机同步。",
           links: [
-            { text: "电脑版", href: "https://pc.weixin.qq.com/", blank: true }
+            { text: "官网下载", href: "https://pc.weixin.qq.com/", blank: true }
           ]
         },
         {
           title: "QQ 电脑版",
           desc: "官方下载页，Windows 版与 Mac 版、以及内测版本都在这里。",
           links: [
-            { text: "Windows 版", href: "https://im.qq.com/index/#/windows", blank: true }
+            { text: "官网下载", href: "https://im.qq.com/index/#/windows", blank: true }
           ]
         },
         {
           title: "谷歌浏览器 Chrome",
           desc: "国内可用的官方下载入口，网页兼容性最好，办公常用。",
           links: [
-            { text: "下载 Chrome", href: "https://www.google.cn/intl/zh-CN/chrome/", blank: true }
+            { text: "官网下载", href: "https://www.google.cn/intl/zh-CN/chrome/", blank: true }
           ]
         },
         {
           title: "鲁大师 去广告单文件版",
           desc: "鲁大师 5.15.18.2001去广告单文件版",
           links: [
-            { text: "下载卷1", href: "down/鲁大师 5.15.18.2001去广告单文件版.z01", blank: true },
-            { text: "下载卷2", href: "down/鲁大师 5.15.18.2001去广告单文件版.zip", blank: true }
+            { text: "本站下载 卷1", href: "down/鲁大师 5.15.18.2001去广告单文件版.z01", blank: true },
+            { text: "本站下载 卷2", href: "down/鲁大师 5.15.18.2001去广告单文件版.zip", blank: true }
+          ]
+        },
+        {
+          title: "GEEK 卸载器",
+          desc: "清洁移除与强制移除",
+          links: [
+            { text: "本站下载", href: "down/GEEK卸载器.exe", blank: true }
           ]
         }
+
       ]
     },
 	
