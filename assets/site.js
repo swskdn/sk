@@ -15,8 +15,8 @@ window.SITE = {
   nav: [
     { href: "index.html",    label: "首页" },
     { href: "about.html",    label: "关于我们" },
-    { href: "download.html", label: "软件下载" },
     { href: "links.html",    label: "常用网址" },
+    { href: "download.html", label: "软件下载" },
     { href: "articles.html", label: "电脑技术", match: ["articles.html", "article.html"] },
     { href: "contact.html",  label: "联系我们" }
   ],
