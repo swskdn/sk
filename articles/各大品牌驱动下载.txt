@@ -1,0 +1,25 @@
+## 芯片 / 显卡厂商
+- Intel（英特尔）：`[https://www.intel.cn/content/www/cn/zh/download-center/home.html](https://www.intel.cn/content/www/cn/zh/download-center/home.html)` 
+- NVIDIA（英伟达）：`[https://www.nvidia.cn/Download/index.aspx?lang=cn](https://www.nvidia.cn/Download/index.aspx?lang=cn)` 
+- AMD：`[https://www.amd.com/zh-cn/support/download/drivers.html](https://www.amd.com/zh-cn/support/download/drivers.html)` 
+- Realtek（瑞昱，声卡 / 网卡）：`[https://www.realtek.com/download/](https://www.realtek.com/download/)` 
+## 整机、主板品牌
+- 联想（消费）：`[https://newsupport.lenovo.com.cn/](https://newsupport.lenovo.com.cn/)` 
+- Think：`[https://think.lenovo.com.cn/](https://think.lenovo.com.cn/
+- 戴尔 Dell：`[https://www.dell.com/support/drivers](https://www.dell.com/support/drivers)` 
+- 惠普 HP：`[https://support.hp.com/cn-zh/drivers](https://support.hp.com/cn-zh/drivers)` 
+- 华硕 ASUS：`[https://www.asus.com.cn/support/download-center/](https://www.asus.com.cn/support/download-center/)` 
+- 微星 MSI：`[https://www.msi.cn/support/download/](https://www.msi.cn/support/download/)` 
+- 技嘉 GIGABYTE：`[https://www.gigabyte.cn/Support/Consumer/Download](https://www.gigabyte.cn/Support/Consumer/Download)` 
+- 宏碁 Acer：`[https://www.acer.com.cn/support/drivers.html](https://www.acer.com.cn/support/drivers.html)` 
+## 打印机 & 办公
+- 爱普生 Epson：`[https://www.epson.com.cn/services/supportproduct.html](https://www.epson.com.cn/services/supportproduct.html)` 
+- 佳能 Canon：`[https://www.canon.com.cn/supports/download/](https://www.canon.com.cn/supports/download/)` 
+- 兄弟 Brother：`[https://www.95105369.com/](https://www.95105369.com/)` 
+- 理光 Ricoh：`[https://www.ricoh.com.cn/support/driver](https://www.ricoh.com.cn/support/driver)` 
+- 富士胶片（原富士施乐）：`[https://www.fujifilm-fb.com.cn/support](https://www.fujifilm-fb.com.cn/support)` 
+- 奔图打印机：`[https://www.pantum.cn/support/download/driver/](https://www.pantum.cn/support/download/driver/)` 
+## 国产系统
+- 统信系统打印机驱动：`[https://www.chinauos.com/resource/download-drivers](https://www.chinauos.com/resource/download-drivers)` 
+## 外设
+- 罗技 Logitech：`[https://support.logitech.com.cn/zh-cn/downloads](https://support.logitech.com.cn/zh-cn/downloads)` 

@@ -1,0 +1,13 @@
+- dxdiag 查配置
+
+- mrt 恶意软件删除 
+
+- cleanmgr.exe 磁盘清理 
+
+- %temp% 临时文件 
+
+- shutdown -s -t 1200 倒计时关机（秒） 
+
+- 移动硬盘 只有盘符 不显示容量： 输入 chkdsk 需要修复的磁盘盘符:/f 例如 chkdsk G:/f 
+
+- U盘中毒： attrib -r -s -h -a

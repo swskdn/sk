@@ -15,15 +15,17 @@
     if (!p || p === "") return "index.html";
     return p;
   }
-  function isActive(href) {
-    return href === currentPage();
+  function isActive(n) {
+    var cur = currentPage();
+    if (n.match && n.match.indexOf(cur) > -1) return true;
+    return n.href === cur;
   }
 
   /* ===== 顶部导航 ===== */
   function renderHeader(el) {
     if (!el) return;
     var links = nav.map(function (n) {
-      var cls = isActive(n.href) ? ' class="active"' : "";
+      var cls = isActive(n) ? ' class="active"' : "";
       return '<a href="' + n.href + '"' + cls + '>' + n.label + "</a>";
     }).join("");
 
