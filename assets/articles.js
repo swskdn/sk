@@ -159,7 +159,7 @@
         (older ? '<a class="pager-item" href="article.html?id=' + encodeURIComponent(older.id) + '"><small>上一篇</small><strong>' + older.title + "</strong></a>" : "") +
         (newer ? '<a class="pager-item next" href="article.html?id=' + encodeURIComponent(newer.id) + '"><small>下一篇</small><strong>' + newer.title + "</strong></a>" : "") +
       "</div>" +
-      '<div class="btn-row" style="margin-top:28px;"><a class="btn primary" href="articles.html">看更多文章</a><a class="btn" href="contact.html">联系我们</a></div>';
+      '<!--------div class="btn-row" style="margin-top:28px;"><a class="btn primary" href="articles.html">看更多文章</a><a class="btn" href="contact.html">联系我们</a></div----------->';
 
     var body = document.getElementById("articleBody");
     loadMarkdown(p).then(function (text) {
