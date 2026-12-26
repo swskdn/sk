@@ -15,7 +15,7 @@
     return '<span class="tag">' + t + "</span>";
   }
   function cardHtml(p) {
-    return '<a class="post-card" href="article.html?id=' + encodeURIComponent(p.id) + '">' +
+    return '<a class="post-card" href="article.html?id=' + encodeURIComponent(p.id) + '" target=_blank>' +
              '<div class="post-meta"><time>' + fmtDate(p.date) + "</time>" +
                (p.tags || []).map(tagHtml).join("") +
              "</div>" +
@@ -145,7 +145,7 @@
     document.title = p.title + " · " + (window.SITE && SITE.brand ? SITE.brand.name : "舒客电脑");
 
     root.innerHTML =
-      '<a class="back-link" href="articles.html">← 返回文章列表</a>' +
+      '<!-------a class="back-link" href="articles.html">← 返回文章列表</a---------->' +
       '<header class="article-head">' +
         "<h1>" + p.title + "</h1>" +
         '<div class="post-meta"><time>' + fmtDate(p.date) + "</time>" +
