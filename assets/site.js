@@ -49,7 +49,6 @@ window.SITE = {
     brief: ["phone", "qq", "address"],
     full:  ["phone", "qq", "address", "website"]
   },
-
   // ---- 页脚 ----
   footer: {
     copyright: "<a href='http://skdn.cn' target='_blank'>舒客电脑</a> · 由 <a href='https://github.com/swskdn' target='_blank'>GitHub Pages</a> 托管"
