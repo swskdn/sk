@@ -34,7 +34,10 @@ window.SOFTWARE_DATA = {
 
 {title: "波克城市",icon: "down/icon/bk.jpg",desc: "休闲棋牌游戏平台，注册后可直接开玩",links: [  { text: "进入官网下载", href: "https://www.pook.com/bkddz/ks/bkddz071601.html", blank: true }] }, 
 {title: "Steam 客户端",icon: "down/icon/steam.jpg",desc: "安装后可在商店购买与运行游戏",links: [  { text: "进入官网下载", href: "https://store.steampowered.com/about/", blank: true }] }, 
-{title: "WeGame 客户端",icon: "down/icon/wegame.jpg",desc: "WeGame 一起更好玩",links: [  { text: "进入官网下载", href: "https://www.wegame.com.cn/home/", blank: true }] } 
+{title: "WeGame 客户端",icon: "down/icon/wegame.jpg",desc: "WeGame 一起更好玩",links: [  { text: "进入官网下载", href: "https://www.wegame.com.cn/home/", blank: true }] } ,
+{title: "雷电模拟器",icon: "down/icon/ld.jpg",desc: "开启电脑玩手游极致体验",links: [  { text: "进入官网下载", href: "https://www.ldmnq.com/", blank: true }] } ,
+{title: "YY直播",icon: "down/icon/yy.jpg",desc: "全民娱乐的互动直播平台",links: [  { text: "官网下载", href: "https://www.yy.com/web/pcyy_download/", blank: true }] } 
+
 
 	]},
 	{title: "系统与办公",en: "System & Office",desc: "系统软件及单位和个体户常用的税务客户端。",extraClass: "",items: [
@@ -48,6 +51,12 @@ window.SOFTWARE_DATA = {
 {title: "Windows激活工具",icon: "down/icon/jh.jpg",desc: "关闭杀毒软件，以管理员身份运行",links: [  { text: "Win7下载", href: "down/Win7秘密武器.zip", blank: true }, { text: "Win10/11下载", href: "down/Win10-11秘密武器.zip", blank: true }] }, 
 {title: "自然人电子税务局扣缴端",icon: "down/icon/kjd.jpg",desc: "个人所得税扣缴申报",links: [  { text: "官方下载页", href: "http://heilongjiang.chinatax.gov.cn/art/2021/11/23/art_7660_292465.html", blank: true }] }, 
 {title: "云POS下载",icon: "down/icon/ypos.jpg",desc: "智能零售终端系统—云POS",links: [  { text: "官方下载页", href: "https://zd.hljtobacco.com/app/download/download.html", blank: true }] },  
+{title: "驱动总裁绿色版",icon: "down/icon/zc.jpg",desc: "驱动总裁免安装免注册版",links: [  { text: "本站下载", href: "down/DrvCeo.exe", blank: true }] }, 
+
+
+
+
+
 {title: "找不到要用的软件？",icon: "down/icon/cz.jpg",desc: "各行业专用软件，到店我们帮你安装",links: [  { text: "联系门店", href: "contact.html", blank: false }] }]}
 	
 	]};
