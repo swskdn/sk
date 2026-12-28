@@ -37,7 +37,10 @@ window.SOFTWARE_DATA = {
 {title: "WeGame 客户端",icon: "down/icon/wegame.jpg",desc: "WeGame 一起更好玩",links: [  { text: "进入官网下载", href: "https://www.wegame.com.cn/home/", blank: true }] } ,
 {title: "雷电模拟器",icon: "down/icon/ld.jpg",desc: "开启电脑玩手游极致体验",links: [  { text: "进入官网下载", href: "https://www.ldmnq.com/", blank: true }] } ,
 {title: "YY直播",icon: "down/icon/yy.jpg",desc: "全民娱乐的互动直播平台",links: [  { text: "官网下载", href: "https://www.yy.com/web/pcyy_download/", blank: true }] } ,
-{title: "酷狗音乐",icon: "down/icon/kg.jpg",desc: "完美的音乐播放为你带来美妙的音乐体验",links: [  { text: "PC版官网下载", href: "https://download.kugou.com/html/pc.html", blank: true }] } 
+{title: "酷狗音乐",icon: "down/icon/kg.jpg",desc: "为你带来美妙的音乐体验",links: [  { text: "PC版官网下载", href: "https://download.kugou.com/html/pc.html", blank: true }] } 
+
+
+
 
 	]},
 	{title: "系统与办公",en: "System & Office",desc: "系统软件及单位和个体户常用的税务客户端。",extraClass: "",items: [
