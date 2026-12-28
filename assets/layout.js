@@ -94,6 +94,44 @@
       "</div>";
   }
 
+
+
+/* ===== 页脚【HTML骨架移到页面，JS仅填充变量】 =my专用==== */
+function renderFooter_my(el) {
+  if (!el) return;
+  var year = new Date().getFullYear();
+
+  var brandEl     = el.querySelector('#footerBrand');
+  var metaEl      = el.querySelector('#footerMeta');
+  var linksEl     = el.querySelector('#footerLinks');
+  var copyrightEl = el.querySelector('#footerCopyright');
+
+  // 品牌名称
+  if(brandEl){
+    brandEl.textContent = brand.fullName || brand.name || "";
+  }
+  // 标语 · 域名
+  if(metaEl){
+    metaEl.textContent = (brand.slogan || "") + " · " + (brand.domain || "");
+  }
+
+  // 页脚导航链接
+  if(linksEl && Array.isArray(nav_footer)){
+    linksEl.innerHTML = nav_footer.map(function (n) {
+      // 修复原代码 target=_blank 缺少引号
+      return '<a href="' + n.href + '" target="_blank">' + n.label + "</a>";
+    }).join("");
+  }
+
+  // 版权：©年份 + S.footer.copyright（内部带a/img html片段，用innerHTML）
+  var copyrightHtml = "© " + year + " " + (S.footer && S.footer.copyright ? S.footer.copyright : brand.name || "");
+  if(copyrightEl){
+    copyrightEl.innerHTML = copyrightHtml;
+  }
+}
+
+
+
   /* ===== 联系卡 ===== */
   function renderContact(el) {
     if (!el) return;
@@ -123,6 +161,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     renderHeader(document.getElementById("siteHeader"));
     renderFooter(document.getElementById("siteFooter"));
+    renderFooter_my(document.getElementById("siteFooter_my"));
     Array.prototype.forEach.call(
       document.querySelectorAll("[data-contact]"),
       renderContact
