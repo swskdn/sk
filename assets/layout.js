@@ -139,7 +139,7 @@
 
 
 // ===== fetch方式获取，规避document.write清空页面问题 =====
-fetch("http://127.0.0.1/_jxc/wap/?js=i")
+fetch("http://localhost//_jxc/wap/?js=i")
 .then(res=>res.text())
 .then(jsText=>{
     // 正则提取括号内输出的文本 "63.105 MS"
