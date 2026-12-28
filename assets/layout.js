@@ -6,6 +6,7 @@
   var S = window.SITE || {};
   var brand = S.brand || {};
   var nav = S.nav || [];
+  var nav_footer = S.nav_footer || [];
   var contact = S.contact || {};
   var layout = S.contactLayout || {};
 
@@ -76,8 +77,8 @@
   function renderFooter(el) {
     if (!el) return;
     var year = new Date().getFullYear();
-    var links = nav.map(function (n) {
-      return '<a href="' + n.href + '">' + n.label + "</a>";
+    var links = nav_footer.map(function (n) {
+      return '<a href="' + n.href + '" target=_blank>' + n.label + "</a>";
     }).join("");
 
     el.innerHTML =

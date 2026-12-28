@@ -7,8 +7,8 @@ window.SITE = {
     name: "舒客电脑",
     fullName: "孙吴县舒客电脑耗材商店",
     logo: "assets/img/sk.png",
-    slogan: "用着舒心，顾客放心",
-    domain: "www.skdn.cn"
+    slogan: "用着「舒」心，顾「客」放心",
+    domain: "Www.Skdn.Cn"
   },
 
   // ---- 导航（新增栏目在这里加一条，全站生效）----
@@ -19,6 +19,13 @@ window.SITE = {
     { href: "download.html", label: "软件下载" },
     { href: "articles.html", label: "电脑技术", match: ["articles.html", "article.html"] },
     { href: "contact.html",  label: "联系我们" }
+  ],
+
+  // ---- 页脚导航（新增栏目在这里加一条，全站生效）----
+  nav_footer: [
+    { href: "https://1814880687.share.123pan.cn/123pan/Ew3eVv-or6vd?notoken=1",    label: "123网盘" },
+    { href: "https://pan.baidu.com/s/1wO6gxWnNY5DZy3eI35pwJw?pwd=skdn&_at_=1798418155873#list/path=%2F&vmode=list",    label: "百度网盘" },
+    { href: "https://skdn.lanzoul.com/b058oi2mf",    label: "蓝奏云( 密码：skdn )" }
   ],
 
   // ---- 联系方式（改一次，首页 / 联系页 / 页脚同时更新）----
@@ -51,6 +58,11 @@ window.SITE = {
   },
   // ---- 页脚 ----
   footer: {
-    copyright: "<a href='http://skdn.cn' target='_blank'>舒客电脑</a> · 由 <a href='https://github.com/swskdn' target='_blank'>GitHub Pages</a> 托管"
+    copyright: "<a href='http://skdn.cn' target='_blank'>舒客电脑</a> · 由 " 
++"<a href='https://github.com' target='_blank'>GitHub Pages</a> 托管丨"
++"<img src='assets/img/备案图标.png'/>"
++"<a target='_blank' href='http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=23112402231132'>黑公网安备 23112402231132号</a>丨"
++"<a href='https://beian.miit.gov.cn/#/Integrated/index' target='_blank'>黑ICP备20000555号</a>"
+
   }
 };
