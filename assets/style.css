@@ -313,13 +313,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: flex-start; /* 左对齐 */
-  gap: 6px; /* 图片和文字之间间距，按需调 */
+  gap: 2px; /* 图片和文字之间间距，按需调 */
 }
 
 /* 如果里面图片大小需要限制，可以加上 */
 .copyright img {
   vertical-align: middle;
-  height: 1em; /* 和文字高度对齐，按需改 */
+  height: 1.3em; /* 和文字高度对齐，按需改 */
 }
 
 /* ===== 响应式 ===== */

@@ -86,11 +86,11 @@
         '<div class="footer-inner">' +
           "<div>" +
             '<div class="footer-brand">' + (brand.fullName || brand.name || "") + "</div>" +
-            "<div>" + (brand.slogan || "") + " · " + (brand.domain || "") + "</div>" +
+            "<div>" + (brand.slogan || "") + " • " + (brand.domain || "") + "</div>" +
           "</div>" +
           '<div class="footer-links">' + links + "</div>" +
         "</div>" +
-        '<div class="copyright">© ' + year + " " + (S.footer && S.footer.copyright ? S.footer.copyright : brand.name || "") + "</div>" +
+        '<div class="copyright">© ' + year + "&nbsp;" + (S.footer && S.footer.copyright ? S.footer.copyright : brand.name || "") + "</div>" +
       "</div>";
   }
 
@@ -112,7 +112,7 @@ function renderFooter_my(el) {
   }
   // 标语 · 域名
   if(metaEl){
-    metaEl.textContent = (brand.slogan || "") + " · " + (brand.domain || "");
+    metaEl.textContent = (brand.slogan || "") + " • " + (brand.domain || "");
   }
 
   // 页脚导航链接
@@ -124,7 +124,7 @@ function renderFooter_my(el) {
   }
 
   // 版权：©年份 + S.footer.copyright（内部带a/img html片段，用innerHTML）
-  var copyrightHtml = "© " + year + " " + (S.footer && S.footer.copyright ? S.footer.copyright : brand.name || "");
+  var copyrightHtml = "© " + year + "&nbsp;" + (S.footer && S.footer.copyright ? S.footer.copyright : brand.name || "");
   if(copyrightEl){
     copyrightEl.innerHTML = copyrightHtml;
   }
