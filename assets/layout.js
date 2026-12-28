@@ -138,29 +138,6 @@
  });
 
 
-// ===== fetch方式获取，规避document.write清空页面问题 =====
-fetch("http://localhost//_jxc/wap/?js=i")
-.then(res=>res.text())
-.then(jsText=>{
-    // 正则提取括号内输出的文本 "63.105 MS"
-    var match = jsText.match(/document\.write\s*\(\s*["'](.*?)["']\s*\)/);
-    if(match && match[1]){
-        var textVal = match[1];
-        // 插入到页脚copyright区域末尾
-        var copyrightDom = document.querySelector("#siteFooter .copyright");
-        if(copyrightDom){
-            copyrightDom.insertAdjacentHTML('beforeend',' <span>|  '+textVal+'</span>');
-        }
-    }
-})
-.catch(err=>{
-    console.log("获取jxc数据失败",err);
-});
-
-
-
-
-
 })();
 
 
