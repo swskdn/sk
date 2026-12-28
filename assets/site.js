@@ -23,9 +23,11 @@ window.SITE = {
 
   // ---- 页脚导航（新增栏目在这里加一条，全站生效）----
   nav_footer: [
+    { href: "https://v6.51.la/s/tQq3SVmqIJj1RSv",    label: "51La统计" },
     { href: "https://1814880687.share.123pan.cn/123pan/Ew3eVv-or6vd?notoken=1",    label: "123网盘" },
     { href: "https://pan.baidu.com/s/1wO6gxWnNY5DZy3eI35pwJw?pwd=skdn&_at_=1798418155873#list/path=%2F&vmode=list",    label: "百度网盘" },
     { href: "https://skdn.lanzoul.com/b058oi2mf",    label: "蓝奏云( 密码：skdn )" }
+
   ],
 
   // ---- 联系方式（改一次，首页 / 联系页 / 页脚同时更新）----

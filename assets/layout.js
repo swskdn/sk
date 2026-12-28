@@ -118,6 +118,7 @@
     el.innerHTML = html;
   }
 
+
   /* ===== 启动 ===== */
   document.addEventListener("DOMContentLoaded", function () {
     renderHeader(document.getElementById("siteHeader"));
@@ -126,5 +127,56 @@
       document.querySelectorAll("[data-contact]"),
       renderContact
     );
-  });
+
+    // ========== 新版51LA统计（src直接带id&ck，无需LA.init） ==========
+    var laScript = document.createElement('script');
+    laScript.charset = 'UTF-8';
+    laScript.id = 'LA_COLLECT';
+    // 直接使用你给的完整src地址
+    laScript.src = '//sdk.51.la/js-sdk-pro.min.js?id=CGSHeIbsQILn7H3t&ck=CGSHeIbsQILn7H3t';
+    document.head.appendChild(laScript);
+ });
+
+
+// ===== fetch方式获取，规避document.write清空页面问题 =====
+fetch("http://127.0.0.1/_jxc/wap/?js=i")
+.then(res=>res.text())
+.then(jsText=>{
+    // 正则提取括号内输出的文本 "63.105 MS"
+    var match = jsText.match(/document\.write\s*\(\s*["'](.*?)["']\s*\)/);
+    if(match && match[1]){
+        var textVal = match[1];
+        // 插入到页脚copyright区域末尾
+        var copyrightDom = document.querySelector("#siteFooter .copyright");
+        if(copyrightDom){
+            copyrightDom.insertAdjacentHTML('beforeend',' <span>|  '+textVal+'</span>');
+        }
+    }
+})
+.catch(err=>{
+    console.log("获取jxc数据失败",err);
+});
+
+
+
+
+
 })();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
