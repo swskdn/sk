@@ -60,7 +60,7 @@ window.SITE = {
   },
   // ---- 页脚 ----
   footer: {
-    copyright: "<a href='http://skdn.cn' target='_blank'>舒客电脑</a>&nbsp;•&nbsp;<a href='https://github.com' target='_blank'>GitHub</a> 托管&nbsp;•&nbsp;"
+    copyright: "<a href='http://skdn.cn' target='_blank'>舒客电脑</a>&nbsp;•&nbsp;<a href='https://github.com' target='_blank'>GitHub 托管</a>&nbsp;•&nbsp;"
 +"<img src='assets/img/备案图标.png'/><a target='_blank' href='http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=23112402231132'>黑公网安备 23112402231132号</a>&nbsp;•&nbsp;"
 +"<a href='https://beian.miit.gov.cn/#/Integrated/index' target='_blank'>黑ICP备20000555号</a>"
 
