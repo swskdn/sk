@@ -125,3 +125,68 @@ el.innerHTML = items.map(function (it) {
     renderQuickSoftLinks(); 
   });
 })();
+
+
+/* =========================================================
+   获取 http://127.0.0.1/_jxc/wap/?js=i 中数据 并赋给 ID  jxcMs
+   ========================================================= */
+(function () {
+  var apiUrl = 'http://127.0.0.1/_jxc/wap/?js=i';
+  var target = document.getElementById('jxcMs');
+  var loading = false;
+
+  function readByScript() {
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      var oldWrite = document.write;
+      var oldWriteln = document.writeln;
+      var result = '';
+      // 拦截接口里的 document.write("102.147 MS")
+      document.write = function () {
+        result += Array.prototype.join.call(arguments, '');
+      };
+      document.writeln = function () {
+        result += Array.prototype.join.call(arguments, '') + '\n';
+      };
+      function finish(error) {
+        document.write = oldWrite;
+        document.writeln = oldWriteln;
+        script.remove();
+        if (error) {
+          reject(error);
+        } else {
+          resolve(result.trim());
+        }
+      }
+      script.onload = function () {
+        finish();
+      };
+      script.onerror = function () {
+        finish(new Error('接口加载失败'));
+      };
+      // 加时间戳，避免浏览器使用缓存
+      script.src = apiUrl + '&_=' + Date.now();
+      document.head.appendChild(script);
+    });
+  }
+  async function refresh() {
+    if (loading) return;
+    loading = true;
+    try {
+      var text = await readByScript();
+      // 从 document.write("102.147 MS") 中提取引号里的内容
+      var match = text.match(/["']([^"']+)["']/);
+      target.textContent = match ? match[1] : text;
+      target.textContent = ' • ' +target.textContent;
+    } catch (error) {
+      target.textContent = '读取失败';
+      console.error(error);
+    } finally {
+      loading = false;
+    }
+  }
+  // 打开页面立即读取一次
+  refresh();
+
+})();
+

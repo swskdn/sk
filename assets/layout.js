@@ -118,7 +118,6 @@ function renderFooter_my(el) {
   // 页脚导航链接
   if(linksEl && Array.isArray(nav_footer)){
     linksEl.innerHTML = nav_footer.map(function (n) {
-      // 修复原代码 target=_blank 缺少引号
       return '<a href="' + n.href + '" target="_blank">' + n.label + "</a>";
     }).join("");
   }
@@ -178,19 +177,6 @@ function renderFooter_my(el) {
 
 
 })();
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
