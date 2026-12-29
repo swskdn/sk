@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+body{font-size:28px;color:red;font-weight:bold;padding:20px;}
+</style>
+</head>
+<body>
+<div id="tip"></div>
+<script>
+const start = new Date("2025-07-04");
+const expire = new Date(start.getTime() + 365 * 24 * 60 * 60 * 1000);
+const now = new Date();
+
+if (now > expire) {
+  // 已到期:显示续费文字
+  document.getElementById("tip").innerHTML = `
+抱歉,你的二维码使用期限已到<br>
+请联系微信号:286010 续费<br>
+开始使用日期:2025-7-4<br>
+授权使用天数:365天
+  `;
+} else {
+  // ✅ 没到期,跳转网页,改成你要的地址
+  window.location.href = "sj.html";
+}
+</script>
+</body>
+</html>
