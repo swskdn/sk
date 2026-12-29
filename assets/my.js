@@ -179,7 +179,7 @@ el.innerHTML = items.map(function (it) {
       target.textContent = match ? match[1] : text;
       target.textContent = ' • ' +target.textContent;
     } catch (error) {
-      target.textContent = '读取失败';
+      target.textContent = '';
       console.error(error);
     } finally {
       loading = false;
