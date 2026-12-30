@@ -57,7 +57,6 @@ Do While Not rs_skdn.EOF
         sql3 = "select * from goods where goods_parent=" & rs_skdn2("id") & " order by goods_paixu"
         rs_skdn3.Open sql3, conn, 1, 1
         Do While Not rs_skdn3.EOF
-            ''bodyContent = bodyContent & "<div class=""goods"">├──🏷️ " & H(rs_skdn3("goods_name")) & " / " & H(rs_skdn3("goods_sell3")) & "</div>"
 
             Dim rs_skdn4, sql4,i4
             i4=0
@@ -66,7 +65,7 @@ Do While Not rs_skdn.EOF
             rs_skdn4.Open sql4, conn, 1, 1
             Do While Not rs_skdn4.EOF
 	i4=i4+1
-	if i4=1 then bodyContent = bodyContent & "<div class=""goods"">├──🏷️ " & H(rs_skdn3("goods_name")) & " / " & H(rs_skdn3("goods_sell3")) & "</div>"
+	if i4=1 then bodyContent = bodyContent & "<div class=""goods"">├──🏷️ " & H(rs_skdn3("goods_name")) & " / <font color=red><b>" & H(rs_skdn3("goods_sell3")) & "</d> 元</font></div>"
                 bodyContent = bodyContent & "<div class=""price"">├────💰️ " & H(rs_skdn4("des_pihao")) & " / " & H(rs_skdn4("des_price")) & " / " & H(rs_skdn4("des_number")) & "</div>"
                 rs_skdn4.MoveNext
             Loop
